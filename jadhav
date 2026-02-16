@@ -1,0 +1,343 @@
+
+#  Phase 1 – Foundation & Architecture
+
+### 1️⃣ Initial Project Scaffold
+
+```
+feat: initialize IICWMS Chronos AI monorepo structure
+
+- Created 10-service architecture layout
+- Added backend service directories (simulator → graph)
+- Added frontend Next.js 16 scaffold
+- Added docs/, scripts/, guards.py
+- Established modular microservice boundaries
+```
+
+---
+
+### 2️⃣ Architecture Documentation
+
+```
+docs: add full system architecture and service manifest
+
+- Added SERVICES.md with data flow diagrams
+- Added architecture.md and end-to-end document
+- Defined ATRE principles (Auditable, Traceable, Retryable, Explainable)
+- Documented agent boundaries and guard rules
+```
+
+---
+
+### 3️⃣ Environment & Dev Setup
+
+```
+chore: add environment configuration and quick-start scripts
+
+- Added .env.example
+- Configured FastAPI + Uvicorn server bootstrap
+- Added frontend config (Next.js 16, Tailwind 4)
+- Documented local dev and smoke test flow
+```
+
+---
+
+# 🧠 Phase 2 – Core Services
+
+---
+
+### 4️⃣ Simulator Service (SVC-1)
+
+```
+feat(simulator): implement probabilistic event & metric generation engine
+
+- Added SimulationEngine
+- Emergent anomaly behavior modeling
+- Time-window metric generation
+- JSON event output format
+```
+
+---
+
+### 5️⃣ Observer Service (SVC-2)
+
+```
+feat(observer): implement append-only observation layer
+
+- JSONL-based raw event ingestion
+- Windowed queries for reasoning cycles
+- Immutable fact storage design
+- Backup persistence in events.jsonl
+```
+
+---
+
+### 6️⃣ Blackboard System (SVC-4)
+
+```
+feat(blackboard): implement shared reasoning state hub
+
+- Cycle-based SharedState model
+- Immutable blackboard cycles
+- Inter-agent coordination via shared memory
+- JSONL cycle persistence
+```
+
+---
+
+### 7️⃣ Guards & Architectural Enforcement
+
+```
+feat: add runtime architectural boundary guards
+
+- @agents_cannot_emit_events
+- @llm_cannot_write_state
+- @simulation_cannot_read_policies
+- Evidence validation enforcement
+```
+
+---
+
+#  Phase 3 – Multi-Agent Reasoning (9 Agents)
+
+---
+
+### 8️⃣ Detection Agents
+
+```
+feat(agents): implement detection agents
+
+- WorkflowAgent (sequence & delay violations)
+- ResourceAgent (CPU/memory drift)
+- ComplianceAgent (5 silent policy checks)
+- AdaptiveBaselineAgent (sigma-based deviation detection)
+```
+
+---
+
+### 9️⃣ Prediction & Reasoning Agents
+
+```
+feat(agents): implement risk forecasting and causal reasoning
+
+- RiskForecastAgent (NORMAL → INCIDENT state machine)
+- CausalAgent (confidence-scored cause-effect chains)
+- MasterAgent orchestrator
+```
+
+---
+
+### 🔟 Query & Scenario Agents
+
+```
+feat(agents): add query interface and scenario injection
+
+- QueryAgent with agentic RAG
+- ScenarioInjectionAgent with 5 stress scenarios
+- Sequential phase execution pipeline
+```
+
+---
+
+# 📊 Phase 4 – Risk, RAG & Graph
+
+---
+
+### 1️⃣1️⃣ Risk Engine
+
+```
+feat(risk-engine): implement composite risk index (0-100)
+
+- Weighted anomaly scoring
+- Historical risk tracking
+- Severity ranking integration with MasterAgent
+```
+
+---
+
+### 1️⃣2️⃣ Agentic RAG Engine
+
+```
+feat(rag): implement reasoning-augmented query engine
+
+- Query decomposition → synthesis pipeline
+- 7 query types supported
+- Evidence-linked answer generation
+```
+
+---
+
+### 1️⃣3️⃣ Graph Integration (Round-2)
+
+```
+feat(graph): integrate Neo4j causal knowledge graph
+
+- Added Neo4jClient
+- Cypher schema definition
+- Pre-built causal queries
+- NullGraphClient fallback when disabled
+```
+
+---
+
+# 🧾 Phase 5 – Explanation Engine
+
+---
+
+### 1️⃣4️⃣ Insight Generation Pipeline
+
+```
+feat(explainer): implement 3-tier explanation engine
+
+- Template-based fallback
+- Gemini LLM integration (optional)
+- CrewAI multi-agent reasoning support
+- Evidence-backed explanation output
+```
+
+---
+
+# 🌐 Phase 6 – API Gateway (40+ Endpoints)
+
+---
+
+### 1️⃣5️⃣ FastAPI Gateway
+
+```
+feat(api): implement chronos-gateway with 40+ endpoints
+
+- 12 route groups
+- Analysis cycle trigger endpoint
+- GitHub webhook ingestion
+- Risk, compliance, anomaly endpoints
+- OpenAPI documentation
+```
+
+---
+
+# 🖥 Phase 7 – Frontend Dashboard (10 Pages)
+
+---
+
+### 1️⃣6️⃣ Dashboard Core Layout
+
+```
+feat(frontend): implement chronos-dashboard layout and navigation
+
+- Sidebar & Header components
+- 10-page App Router structure
+- Tailwind 4 styling
+- TanStack React Query integration
+```
+
+---
+
+### 1️⃣7️⃣ Cognitive Visualization Pages
+
+```
+feat(frontend): implement dashboard intelligence pages
+
+- Overview (system health)
+- Workflow Map (timeline visualization)
+- Resource & Cost intelligence
+- Compliance dashboard
+- Anomaly Center
+- Causal Analysis view
+- Insight Feed
+- Ask AI (agentic RAG UI)
+- Scenario Lab
+- Risk Index page
+```
+
+---
+
+### 1️⃣8️⃣ Custom Canvas Charts
+
+```
+feat(frontend): implement zero-dependency custom canvas charts
+
+- Risk trend chart
+- Resource utilization chart
+- Workflow execution timeline
+- Confidence visualization
+```
+
+---
+
+# 🧪 Phase 8 – Demo & Operational Support
+
+---
+
+### 1️⃣9️⃣ Demo Data Seeding
+
+```
+feat: add demo data seeding script for all dashboard pages
+
+- scripts/seed_demo_data.py
+- Pre-built event injection
+- Page-level dataset generation
+```
+
+---
+
+### 2️⃣0️⃣ Webhook Signal Intelligence
+
+```
+feat(api): integrate GitHub webhook ingestion
+
+- pull_request event ingestion
+- workflow_run CI coverage ingestion
+- Predictive anomaly emission via CodeAgent
+- Pre-deployment signal reasoning
+```
+
+---
+
+#  Phase 9 – Production Readiness
+
+---
+
+### 2️⃣1️⃣ Slack Alert Integration
+
+```
+feat: add optional Slack alerting integration
+
+- ENABLE_SLACK_ALERTS toggle
+- Deep-link to frontend pages
+- Severity-based alert routing
+```
+
+---
+
+### 2️⃣2️⃣ Final System Validation
+
+```
+refactor: validate full evidence traceability and guard compliance
+
+- Enforced evidence chain validation
+- Ensured agents are stateless
+- Finalized ATRE guarantees
+- Confirmed retryable deterministic cycles
+```
+
+---
+
+# 🏁 Final Polished Release Commit
+
+### 2️⃣3️⃣ v1.0 Cognitive Observability Release
+
+```
+release: IICWMS Chronos AI v1.0
+
+- 10 microservices
+- 9 reasoning agents
+- 40+ REST endpoints
+- 10 dashboard pages
+- Multi-agent blackboard coordination
+- Evidence-backed explainable insights
+- Risk prediction before violations
+- Agentic RAG interface
+- Scenario injection lab
+```
+
+
+
